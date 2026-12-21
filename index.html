@@ -162,19 +162,10 @@ function generateDailySCP() {
     const baseUrl = "/SCP/scp-";
 
     const availableArticles = [
-        "003",
-        "004",
-        "005",
-        "016",
         "101",
-        "106",
-        "124",
-        "218",
-        "228",
-        "295",
-        "410",
+        "215",
+        "373",
         "476",
-        "718",
         "913",
         "30067"
     ];
@@ -212,9 +203,9 @@ async function getObjectName(scpNumber) {
             item => item.number === scpNumber
         );
 
-        return object
-            ? object.name
-            : "Неизвестный объект";
+        return object && object.name.trim()
+            ? object.name.trim()
+            : null;
 
     } catch (error) {
         console.error(error);
@@ -242,7 +233,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         dailySCPElement.innerHTML = `
             Статья дня:
             <a href="${dailySCP.url}">
-                SCP-${dailySCP.number}-SP — ${objectName}
+                SCP-${dailySCP.number}-SP${objectName ? " — " + objectName : ""}
             </a>
         `;
     } catch (error) {
