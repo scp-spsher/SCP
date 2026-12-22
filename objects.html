@@ -144,21 +144,31 @@
     </main>
 
     <script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const list = document.querySelector("article > ul");
-        if (!list || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    (() => {
+        const playObjectAnimation = () => {
+            const list = document.querySelector("article > ul");
+            if (!list) return;
 
-        const rows = Array.from(list.querySelectorAll(":scope > li"));
+            const rows = Array.from(list.querySelectorAll(":scope > li"));
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                rows.forEach(row => row.classList.remove("object-row-appear"));
+                return;
+            }
 
-        rows.forEach((row, index) => {
-            window.setTimeout(() => {
-                row.classList.add("object-row-appear");
-                row.addEventListener("animationend", () => {
+            rows.forEach(row => row.classList.remove("object-row-appear"));
+            void list.offsetWidth;
+
+            rows.forEach((row, index) => {
+                window.setTimeout(() => {
                     row.classList.remove("object-row-appear");
-                }, { once: true });
-            }, index * 55);
-        });
-    });
+                    void row.offsetWidth;
+                    row.classList.add("object-row-appear");
+                }, index * 55);
+            });
+        };
+
+        window.addEventListener("pageshow", playObjectAnimation);
+    })();
     </script>
 
     <script src="script.js"></script>
