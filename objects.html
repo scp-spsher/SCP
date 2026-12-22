@@ -66,6 +66,38 @@
         transform: translateY(0);
       }
     }
+
+    /* Поочерёдное появление названий объектов */
+    .object-list-animated > li {
+        opacity: 0;
+        transform: translateY(7px);
+        animation: objectRowAppear 0.35s ease-out forwards;
+        animation-delay: var(--row-delay, 0ms);
+    }
+
+    .object-list-animated .typing-char {
+        opacity: 0;
+        animation: objectCharAppear 0.025s steps(1, end) forwards;
+        animation-delay: var(--char-delay, 0ms);
+    }
+
+    @keyframes objectRowAppear {
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes objectCharAppear {
+        to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .object-list-animated > li,
+        .object-list-animated .typing-char {
+            animation: none;
+            opacity: 1;
+            transform: none;
+        }
+    }
+
 </style>
 </head>
 <body>
@@ -126,6 +158,39 @@
             </ul>
         </article>
     </main>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const list = document.querySelector("article > ul");
+        if (!list) return;
+
+        list.classList.add("object-list-animated");
+
+        const rows = Array.from(list.querySelectorAll(":scope > li"));
+        rows.forEach((row, rowIndex) => {
+            const link = row.querySelector("a");
+            if (!link) return;
+
+            const originalText = link.textContent;
+            link.setAttribute("aria-label", originalText);
+            link.textContent = "";
+
+            const rowDelay = rowIndex * 110;
+            row.style.setProperty("--row-delay", rowDelay + "ms");
+
+            Array.from(originalText).forEach((character, charIndex) => {
+                const span = document.createElement("span");
+                span.className = "typing-char";
+                span.textContent = character;
+                span.style.setProperty("--char-delay", (rowDelay + charIndex * 18) + "ms");
+                link.appendChild(span);
+            });
+        });
+    });
+    </script>
+
     <script src="script.js"></script>
 </body>
 </html>
