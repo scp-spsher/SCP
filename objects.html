@@ -67,24 +67,19 @@
       }
     }
 
-    /* Плавное появление строк каталога */
-    .object-list-animated > li {
-        opacity: 0;
-        transform: translateY(6px);
-        animation: objectRowAppear 0.32s ease-out both;
-        animation-delay: var(--row-delay, 0ms);
-    }
-
+    /* Анимация каталога: строки остаются видимыми даже без JavaScript */
     @keyframes objectRowAppear {
-        from { opacity: 0; transform: translateY(6px); }
+        from { opacity: 0.35; transform: translateY(5px); }
         to { opacity: 1; transform: translateY(0); }
     }
 
+    .object-row-appear {
+        animation: objectRowAppear 0.3s ease-out;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-        .object-list-animated > li {
+        .object-row-appear {
             animation: none;
-            opacity: 1;
-            transform: none;
         }
     }
 </style>
@@ -151,14 +146,17 @@
     <script>
     document.addEventListener("DOMContentLoaded", () => {
         const list = document.querySelector("article > ul");
-        if (!list) return;
+        if (!list || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
         const rows = Array.from(list.querySelectorAll(":scope > li"));
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-        list.classList.add("object-list-animated");
         rows.forEach((row, index) => {
-            row.style.setProperty("--row-delay", (index * 75) + "ms");
+            window.setTimeout(() => {
+                row.classList.add("object-row-appear");
+                row.addEventListener("animationend", () => {
+                    row.classList.remove("object-row-appear");
+                }, { once: true });
+            }, index * 55);
         });
     });
     </script>
