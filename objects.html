@@ -67,18 +67,27 @@
       }
     }
 
-    /* Анимация каталога: строки остаются видимыми даже без JavaScript */
+    /* Волнообразное появление объектов.
+       Без JavaScript каталог остаётся обычным и видимым. */
+    html.object-animation-ready article > ul > li {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+
+    html.object-animation-ready article > ul > li.object-row-appear {
+        animation: objectRowAppear 0.38s ease-out both;
+        animation-delay: var(--row-delay, 0ms);
+    }
+
     @keyframes objectRowAppear {
-        from { opacity: 0.35; transform: translateY(5px); }
+        from { opacity: 0; transform: translateY(9px); }
         to { opacity: 1; transform: translateY(0); }
     }
 
-    .object-row-appear {
-        animation: objectRowAppear 0.3s ease-out;
-    }
-
     @media (prefers-reduced-motion: reduce) {
-        .object-row-appear {
+        html.object-animation-ready article > ul > li {
+            opacity: 1;
+            transform: none;
             animation: none;
         }
     }
@@ -145,25 +154,36 @@
 
     <script>
     (() => {
+        const root = document.documentElement;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        /* Включаем скрытое стартовое состояние до отрисовки списка. */
+        if (!reducedMotion.matches) root.classList.add("object-animation-ready");
+
         const playObjectAnimation = () => {
             const list = document.querySelector("article > ul");
             if (!list) return;
 
             const rows = Array.from(list.querySelectorAll(":scope > li"));
-            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+            if (reducedMotion.matches) {
+                root.classList.remove("object-animation-ready");
                 rows.forEach(row => row.classList.remove("object-row-appear"));
                 return;
             }
 
-            rows.forEach(row => row.classList.remove("object-row-appear"));
+            root.classList.add("object-animation-ready");
+
+            rows.forEach(row => {
+                row.classList.remove("object-row-appear");
+                row.style.removeProperty("--row-delay");
+            });
+
             void list.offsetWidth;
 
             rows.forEach((row, index) => {
-                window.setTimeout(() => {
-                    row.classList.remove("object-row-appear");
-                    void row.offsetWidth;
-                    row.classList.add("object-row-appear");
-                }, index * 55);
+                row.style.setProperty("--row-delay", (index * 85) + "ms");
+                row.classList.add("object-row-appear");
             });
         };
 
