@@ -1,0 +1,102 @@
+/* Временное новогоднее оформление SCP-SP.
+   Для возврата обычного дизайна достаточно убрать подключение winter.css и winter.js. */
+:root {
+  --primary-color: #f3eeee;
+  --secondary-color: #171313;
+  --addendum-color: #251919;
+}
+
+body {
+  color: #f3eeee;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(120, 0, 0, .28), transparent 58%),
+    #080808;
+}
+
+main {
+  background-color: #171313;
+  box-shadow: 0 0 0 1px #5b1111, 0 0 18px 5px rgba(110, 0, 0, .28);
+}
+
+.addendum,
+table {
+  background-color: #251919;
+}
+
+.addendum {
+  border-color: #7d2020;
+}
+
+a {
+  color: #e05b5b;
+}
+
+a:hover {
+  color: #ff9a9a;
+}
+
+code,
+.button,
+.banner-button {
+  color: #fff;
+  background-color: #650d0d;
+}
+
+table, tr, th, td {
+  border-color: #7d2929;
+}
+
+.footer-bar,
+.dropdown-content {
+  background-color: #090909;
+  border-color: #7d2020;
+}
+
+.winter-greeting {
+  border: 1px solid #8e2929;
+  border-left: 4px solid #b52a2a;
+  background: linear-gradient(135deg, #251313, #101010);
+  color: #f7eeee;
+  padding: 18px;
+  margin: 0 0 30px;
+  text-align: center;
+}
+
+.winter-greeting h2 {
+  color: #ef7777;
+  letter-spacing: .04em;
+}
+
+.winter-greeting p {
+  margin: 0;
+}
+
+#winter-snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.winter-flake {
+  position: absolute;
+  top: -12px;
+  color: #fff;
+  opacity: .8;
+  text-shadow: 0 0 5px rgba(255,255,255,.7);
+  user-select: none;
+  will-change: transform;
+  animation-name: winter-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes winter-fall {
+  from { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  to { transform: translate3d(var(--snow-drift), 110vh, 0) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #winter-snow { display: none; }
+}
