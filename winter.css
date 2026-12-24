@@ -125,3 +125,76 @@ main {
     border-radius: 7px;
   }
 }
+
+/* Исправление компоновки новогоднего поздравления на широких экранах */
+.winter-greeting {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 22px 430px 22px 24px;
+  text-align: left;
+  overflow: hidden;
+}
+
+.winter-greeting h2 {
+  text-align: left;
+}
+
+.winter-greeting p {
+  max-width: 100%;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.winter-greeting .image {
+  position: absolute;
+  float: none;
+  clear: none;
+  top: 50%;
+  right: 20px;
+  width: min(36%, 380px);
+  max-width: 380px;
+  height: auto;
+  max-height: calc(100% - 40px);
+  object-fit: contain;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+.winter-greeting ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.winter-greeting li {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .winter-greeting {
+    padding-right: 24px;
+    text-align: center;
+  }
+
+  .winter-greeting h2 {
+    text-align: center;
+  }
+
+  .winter-greeting .image {
+    position: static;
+    display: block;
+    float: none;
+    width: min(100%, 380px);
+    max-height: none;
+    margin: 0 auto 18px;
+    transform: none;
+  }
+
+  .winter-greeting ul {
+    justify-content: center;
+  }
+}
