@@ -54,7 +54,7 @@ table, tr, th, td {
 
 .winter-greeting {
   border: 1px solid #8e2929;
-  border-left: 4px solid #b52a2a;
+  border-left: 1px solid #8e2929;
   background: linear-gradient(135deg, #251313, #101010);
   color: #f7eeee;
   padding: 18px;
