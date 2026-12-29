@@ -5,31 +5,31 @@
 <meta name="theme-color" content="#070910"><title>PARANORM FOUNDATION // SITE-37</title>
 <style>
 :root{color-scheme:dark;--bg:#070910;--panel:#0d1220;--line:#202b42;--cyan:#5df6d2;--blue:#6c8cff;--violet:#a58bff;--muted:#75839d;--red:#ff667f;--amber:#f2c879}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#172b43 0,transparent 55%),linear-gradient(145deg,#070910,#090d18 55%,#080b13);color:#d9e7f5;font:13px/1.6 "JetBrains Mono","Courier New",monospace}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#8ca9ff08 1px,transparent 1px),linear-gradient(90deg,#8ca9ff08 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
-.shell{width:min(1200px,94%);margin:28px auto;position:relative}
-.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 20px;border:1px solid #293650;background:#0b1020d9;box-shadow:0 12px 50px #0007;border-radius:12px}
-.identity{display:flex;align-items:center;gap:18px;min-width:0}.logo{width:88px;height:112px;object-fit:contain;filter:drop-shadow(0 0 15px #00ff6650)}
-.wordmark{font:600 clamp(17px,3vw,25px)/1.1 Georgia,serif;letter-spacing:3px;color:#67ff8b;text-shadow:0 0 18px #00e85a66}.wordmark small{display:block;font:11px/1.8 "Courier New",monospace;letter-spacing:2px;color:#91a4bc;margin-top:8px}
-.connection{font-size:10px;color:var(--cyan);border:1px solid #2e7e7b;padding:8px 11px;border-radius:6px;white-space:nowrap}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
-.metric,.panel{background:linear-gradient(145deg,#10182aeb,#0a101ceF);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 35px #0004}
-.metric{padding:12px 14px}.metric span{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px}.metric b{display:block;color:var(--cyan);font-size:17px;font-weight:500;margin-top:3px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#050805;color:#b9ffc4;font:13px/1.6 "JetBrains Mono","Courier New",monospace}
+
+.shell{width:min(1120px,94%);margin:20px auto;position:relative}
+.top{display:block;text-align:center;padding:12px 0 18px;border:0;border-bottom:1px solid #1b4825;background:#050805;box-shadow:none;border-radius:0}
+.identity{display:block;min-width:0}.logo{display:block;width:min(100%,760px);height:auto;max-height:420px;object-fit:contain;margin:0 auto;filter:none}
+.wordmark{display:none}
+.connection{display:block;margin:4px auto 0;font-size:10px;color:#61ff83;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 12px;border-top:1px solid #1b4825;border-bottom:1px solid #1b4825}
+.metric,.panel{background:#070d08;border:1px solid #1b4825;border-radius:0;box-shadow:none}
+.metric{padding:9px 12px;border:0;border-right:1px solid #1b4825}.metric span{display:block;color:#528a5d;font-size:9px;letter-spacing:1px}.metric b{display:block;color:#8cff9e;font-size:14px;font-weight:400;margin-top:3px}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px}
-.panel{padding:15px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:12px}
-.panel-head strong{font-size:11px;letter-spacing:1.5px;color:#c7d7f0;font-weight:500}.live{color:var(--cyan);font-size:9px;letter-spacing:1px}.pulse{display:inline-block;width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-right:6px;box-shadow:0 0 10px var(--cyan);animation:pulse 1.8s infinite}
+.panel{padding:14px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:12px}
+.panel-head strong{font-size:11px;letter-spacing:1px;color:#a6eeb1;font-weight:400}.live{color:var(--cyan);font-size:9px;letter-spacing:1px}.pulse{display:inline-block;width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-right:6px;box-shadow:0 0 10px var(--cyan);animation:pulse 1.8s infinite}
 @keyframes pulse{50%{opacity:.25;box-shadow:0 0 2px var(--cyan)}}
 #terminal{height:56vh;min-height:390px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;color:#a8b8ce;scrollbar-color:#344b70 #0b1120;padding-right:6px}
 .line{display:block}.muted{color:#667c9c}.warn{color:var(--amber)}.danger{color:var(--red)}.bright{color:var(--cyan);text-shadow:0 0 10px #5df6d255}
-.prompt{display:flex;align-items:center;gap:9px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.prompt span{color:var(--violet);white-space:nowrap}
-input{flex:1;min-width:0;background:#080d18;border:1px solid #263752;border-radius:6px;padding:10px;color:var(--cyan);outline:none;font:inherit}input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #5df6d21c}
-button{border:1px solid #36527b;background:linear-gradient(135deg,#152440,#10192b);color:#b9d1f4;border-radius:6px;padding:9px 11px;font:10px "Courier New",monospace;letter-spacing:1px;cursor:pointer}button:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 18px #5df6d21c}
+.prompt{display:flex;align-items:center;gap:9px;margin-top:12px;padding-top:12px;border-top:1px solid #1b4825}.prompt span{color:#61ff83;white-space:nowrap}
+input{flex:1;min-width:0;background:#030603;border:1px solid #24552e;border-radius:0;padding:10px;color:#8cff9e;outline:none;font:inherit}input:focus{border-color:#61ff83;box-shadow:none}
+button{border:1px solid #28643a;background:#081109;color:#9dffad;border-radius:0;padding:9px 11px;font:10px "Courier New",monospace;letter-spacing:1px;cursor:pointer}button:hover{border-color:#61ff83;color:#61ff83;box-shadow:none}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.side-block{padding:11px 0;border-bottom:1px solid #202b42}.side-block:last-child{border:0}.side-label{color:var(--muted);font-size:9px;letter-spacing:1.2px}.side-value{display:flex;justify-content:space-between;gap:10px;color:#d6e4f7;margin-top:3px}.ok{color:var(--cyan)}.warn-text{color:var(--amber)}
+.side-block{padding:11px 0;border-bottom:1px solid #1b4825}.side-block:last-child{border:0}.side-label{color:#528a5d;font-size:9px;letter-spacing:1px}.side-value{display:flex;justify-content:space-between;gap:10px;color:#b9ffc4;margin-top:3px}.ok{color:var(--cyan)}.warn-text{color:var(--amber)}
 .visual{height:74px;display:flex;align-items:end;gap:4px;padding:10px 0 3px}.visual i{display:block;flex:1;height:var(--h);background:linear-gradient(to top,var(--blue),var(--cyan));border-radius:3px 3px 0 0;opacity:.8;animation:bars 1.4s ease-in-out infinite alternate}.visual i:nth-child(2n){animation-delay:.3s}.visual i:nth-child(3n){animation-delay:.7s}@keyframes bars{to{height:var(--h2);opacity:.45}}
-.hint{font-size:10px;color:#7e90aa;line-height:1.8;margin-top:9px}
-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 3px;color:#52637d;font-size:9px;letter-spacing:1px}
-@media(max-width:780px){.shell{margin:12px auto}.top{align-items:flex-start}.logo{width:65px;height:90px}.connection{font-size:8px}.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}#terminal{height:50vh;min-height:320px}.side-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+.hint{font-size:10px;color:#528a5d;line-height:1.8;margin-top:9px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 3px;color:#477a50;font-size:9px;letter-spacing:1px}
+@media(max-width:780px){.shell{margin:12px auto}.logo{width:100%;max-height:340px}.connection{font-size:8px}.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}#terminal{height:50vh;min-height:320px}.side-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 </style>
 </head>
 <body><main class="shell">
@@ -45,7 +45,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
    <text x="180" y="385" text-anchor="middle" fill="#00e94f" font-family="Georgia,serif" font-size="48" letter-spacing="3">PARANORM</text>
    <text x="180" y="426" text-anchor="middle" fill="#00e94f" font-family="Georgia,serif" font-size="29" letter-spacing="2">FOUNDATION</text>
   </svg>
-  <div class="wordmark">INTERNAL NETWORK<small>SITE-37 / COGNITIVE SYSTEMS DIVISION</small></div>
+  
  </div>
  <div class="connection" id="connection"><span class="pulse"></span>SECURE LINK ACTIVE</div>
 </header>
