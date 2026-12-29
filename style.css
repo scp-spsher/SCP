@@ -316,12 +316,8 @@ blockquote {
         /* Стили для черной полосы */
 
   .image {
-    display: block;
     width: 100%;
-    max-width: 100%;
     float: none;
-    margin: 0 auto 20px;
-    box-sizing: border-box;
   }
   .input {
     font-size: 32px;
