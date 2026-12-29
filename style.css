@@ -1,5 +1,4 @@
 @import url("https://cdn.jsdelivr.net/gh/jgthms/minireset.css@master/minireset.min.css");
-@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap");
 
 @font-face {
   font-family: "JetBrains Mono";
@@ -175,22 +174,6 @@ th {
   border: 2px dashed var(--primary-color);
 }
 
-/* Типографика исследовательских заметок и рукописных записей */
-blockquote,
-.researcher-note,
-.handwritten-note {
-  font-family: "EB Garamond", Georgia, serif;
-  font-size: 1.2em;
-  line-height: 1.45;
-}
-
-blockquote {
-  margin: 20px 0;
-  padding: 12px 18px;
-  border-left: 3px solid #777;
-  background-color: rgba(0, 0, 0, 0.035);
-}
-
 .addendum:has(+ h2, + .addendum, + .warning) {
   margin-bottom: 40px;
 }
@@ -316,8 +299,12 @@ blockquote {
         /* Стили для черной полосы */
 
   .image {
+    display: block;
     width: 100%;
+    max-width: 100%;
     float: none;
+    margin: 0 auto 20px;
+    box-sizing: border-box;
   }
   .input {
     font-size: 32px;
