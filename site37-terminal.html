@@ -26,7 +26,7 @@ input{flex:1;min-width:0;background:#030603;border:1px solid #24552e;border-radi
 button{border:1px solid #28643a;background:#081109;color:#9dffad;border-radius:0;padding:9px 11px;font:10px "Courier New",monospace;letter-spacing:1px;cursor:pointer}button:hover{border-color:#61ff83;color:#61ff83;box-shadow:none}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .side-block{padding:11px 0;border-bottom:1px solid #1b4825}.side-block:last-child{border:0}.side-label{color:#528a5d;font-size:9px;letter-spacing:1px}.side-value{display:flex;justify-content:space-between;gap:10px;color:#b9ffc4;margin-top:3px}.ok{color:var(--cyan)}.warn-text{color:var(--amber)}
-.visual{height:74px;display:flex;align-items:end;gap:4px;padding:10px 0 3px}.visual i{display:block;flex:1;height:var(--h);background:linear-gradient(to top,var(--blue),var(--cyan));border-radius:3px 3px 0 0;opacity:.8;animation:bars 1.4s ease-in-out infinite alternate}.visual i:nth-child(2n){animation-delay:.3s}.visual i:nth-child(3n){animation-delay:.7s}@keyframes bars{to{height:var(--h2);opacity:.45}}
+
 .hint{font-size:10px;color:#528a5d;line-height:1.8;margin-top:9px}
 footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 3px;color:#477a50;font-size:9px;letter-spacing:1px}
 @media(max-width:780px){.shell{margin:12px auto}.logo{width:100%;max-height:340px}.connection{font-size:8px}.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}#terminal{height:50vh;min-height:320px}.side-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
@@ -50,7 +50,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
  <div class="connection" id="connection"><span class="pulse"></span>SECURE LINK ACTIVE</div>
 </header>
 <section class="metrics">
- <div class="metric"><span>NETWORK STATUS</span><b>ONLINE</b></div><div class="metric"><span>ACTIVE NODES</span><b id="nodes">037</b></div><div class="metric"><span>THREAT INDEX</span><b id="threat">LOW</b></div><div class="metric"><span>AI CORE</span><b>RUNNING</b></div>
+ <div class="metric"><span>NETWORK STATUS</span><b>ONLINE</b></div><div class="metric"><span>ACTIVE NODES</span><b id="nodes">097</b></div><div class="metric"><span>THREAT INDEX</span><b id="threat">UNKNOWN</b></div><div class="metric"><span>AI CORE</span><b>RUNNING</b></div>
 </section>
 <div class="layout">
  <section class="panel">
@@ -60,15 +60,15 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
   <div class="actions"><button id="pause">PAUSE STREAM</button><button id="clear">CLEAR CONSOLE</button><button id="glitch">RUN DIAGNOSTICS</button></div>
  </section>
  <aside class="panel">
-  <div class="panel-head"><strong>CORE TELEMETRY</strong><span class="live">SYS.37</span></div>
+  <div class="panel-head"><strong>СОСТОЯНИЕ КОМПЛЕКСА</strong><span class="live">УЗЕЛ 97</span></div>
   <div class="side-grid">
-   <div class="side-block"><div class="side-label">CONTAINMENT GRID</div><div class="side-value"><span>Perimeter</span><b class="ok">STABLE</b></div></div>
-   <div class="side-block"><div class="side-label">ARCHIVE CLUSTER</div><div class="side-value"><span>Index</span><b class="ok">SYNCED</b></div></div>
-   <div class="side-block"><div class="side-label">AI PROCESS LOAD</div><div class="side-value"><span>Neural activity</span><b id="load">42.8%</b></div><div class="visual" aria-hidden="true"><i style="--h:35%;--h2:75%"></i><i style="--h:70%;--h2:42%"></i><i style="--h:48%;--h2:88%"></i><i style="--h:90%;--h2:38%"></i><i style="--h:55%;--h2:78%"></i><i style="--h:32%;--h2:65%"></i><i style="--h:78%;--h2:44%"></i><i style="--h:46%;--h2:92%"></i><i style="--h:64%;--h2:35%"></i><i style="--h:38%;--h2:70%"></i><i style="--h:85%;--h2:50%"></i><i style="--h:52%;--h2:80%"></i></div></div>
-   <div class="side-block"><div class="side-label">CURRENT PROCESS</div><div class="side-value"><span id="process">PATTERN_ANALYSIS</span><b class="ok">ACTIVE</b></div></div>
-   <div class="side-block"><div class="side-label">ANOMALOUS SIGNAL</div><div class="side-value"><span>Sector 04</span><b class="warn-text">UNRESOLVED</b></div></div>
+   <div class="side-block"><div class="side-label">СЕТЬ КОМПЛЕКСА</div><div class="side-value"><span>Статус</span><b class="warn-text">ОШИБКА ДОСТУПА</b></div></div>
+   <div class="side-block"><div class="side-label">АРХИВ</div><div class="side-value"><span>Состояние</span><b class="warn-text">ЗАСЕКРЕЧЕНО</b></div></div>
+   <div class="side-block"><div class="side-label">ПОСЛЕДНЯЯ ОТВЕТСТВЕННАЯ ПРОВЕРКА</div><div class="side-value"><span>Результат</span><b class="ok">НЕ ПОДТВЕРЖДЁН</b></div></div>
+   <div class="side-block"><div class="side-label">ТЕКУЩИЙ ПРОЦЕСС</div><div class="side-value"><span id="process">ПРОВЕРКА ДОСТУПА</span><b class="warn-text">ОЖИДАНИЕ</b></div></div>
+   <div class="side-block"><div class="side-label">УЗЕЛ 97</div><div class="side-value"><span>Идентификатор</span><b class="warn-text">НЕ РАСПОЗНАН</b></div></div>
   </div>
-  <div class="hint">SYSTEM MESSAGE: All neural processes are simulated locally. Unknown signals are retained in the event log for operator review.</div>
+  <div class="hint">СЛУЖЕБНОЕ СООБЩЕНИЕ: Узел 97 относится к засекреченному комплексу. Подробные сведения скрыты. Запросы к узлу завершаются ошибкой авторизации.</div>
  </aside>
 </div>
 <footer><span>PARANORM FOUNDATION // SITE-37</span><span>AUTHORIZED PERSONNEL ONLY · SESSION MONITORED</span></footer>
@@ -82,27 +82,27 @@ const events=[
 ()=>['','[NET] Secure relay handshake completed // node '+(10+Math.floor(Math.random()*80))],
 ()=>['','[AI] Predictive model recalibrated: confidence '+(91+Math.random()*8).toFixed(2)+'%'],
 ()=>['muted','[ARCHIVE] Record PN-'+(3700+Math.floor(Math.random()*899))+' indexed'],
-()=>['warn','[SENSOR] Unclassified signal detected in remote sector 04'],
+()=>['danger','[SITE-97] ACCESS ERROR 097-A // CLASSIFIED FACILITY'],
 ()=>['','[CORE] Background process MEMORY_RECONCILIATION completed'],
 ()=>['muted','[CAM] Surveillance channel '+(1+Math.floor(Math.random()*12))+' heartbeat received'],
 ()=>['','[DATA] Telemetry packet received: '+(1000+Math.floor(Math.random()*8000))+' bytes'],
-()=>['warn','[CONTAINMENT] Perimeter verification requested'],
+()=>['warn','[SECURITY] Запрос сведений о комплексе отклонён'],
 ()=>['','[AI] Cognitive load normalized'],
 ()=>['muted','[HASH] '+Math.random().toString(16).slice(2,14).toUpperCase()+' // checksum valid'],
-()=>['danger','[UNKNOWN] Signal origin cannot be resolved. Tracking continues...']
+()=>['danger','[SITE-97] Ответ узла скрыт протоколом секретности']
 ];
 function add(text,kind=''){const row=document.createElement('div');row.className='line '+kind;row.textContent=text;terminal.appendChild(row);while(terminal.children.length>180)terminal.removeChild(terminal.firstChild);terminal.scrollTop=terminal.scrollHeight}
-function tick(){if(!running)return;count++;const event=events[Math.floor(Math.random()*events.length)]();add('['+new Date().toLocaleTimeString('en-GB')+'] '+event[1],event[0]);document.getElementById('load').textContent=(28+Math.random()*48).toFixed(1)+'%';if(count%11===0)add('> neural heartbeat // '+count+' cycles // nominal','muted');timer=setTimeout(tick,600+Math.random()*1100)}
+function tick(){if(!running)return;count++;const event=events[Math.floor(Math.random()*events.length)]();add('['+new Date().toLocaleTimeString('en-GB')+'] '+event[1],event[0]);if(count%11===0)add('> neural heartbeat // '+count+' cycles // nominal','muted');timer=setTimeout(tick,600+Math.random()*1100)}
 function start(){if(timer)clearTimeout(timer);running=true;pause.textContent='PAUSE STREAM';tick()}
 function stop(){running=false;if(timer)clearTimeout(timer);pause.textContent='RESUME STREAM'}
 function response(cmd){const c=cmd.trim().toLowerCase();add('operator@paranorm:~$ '+cmd,'bright');if(!c)return;
 const replies={
-help:[['','AVAILABLE COMMANDS:'],['','help       — command reference'],['','status     — core telemetry'],['','whoami     — operator profile'],['','logs       — recent system events'],['','scan       — scan sector 04'],['','archive    — retrieve archive fragment'],['','clear      — clear console']],
-status:[['','CORE: ONLINE'],['','CONTAINMENT GRID: STABLE'],['','ARCHIVE CLUSTER: SYNCED'],['','UNRESOLVED SIGNALS: 01']],
+help:[['','AVAILABLE COMMANDS:'],['','help       — список команд'],['','status     — состояние узла'],['','whoami     — профиль оператора'],['','logs       — журнал событий'],['','scan       — проверка узла 97'],['','archive    — архивная запись'],['','clear      — очистить консоль']],
+status:[['','SITE-97: CLASSIFIED'],['danger','ACCESS: ERROR 097-A'],['warn','ARCHIVE: RESTRICTED'],['','PUBLIC TELEMETRY: LIMITED']],
 whoami:[['','OPERATOR: GUEST-37'],['','SESSION: LOCAL SIMULATION'],['warn','FULL CREDENTIAL PROFILE UNAVAILABLE']],
 logs:[['muted','01:12:44 — archive cluster synchronized'],['muted','01:13:02 — access request rejected'],['warn','01:13:09 — unknown process terminated connection'],['','01:13:10 — secure relay restored']],
-scan:[['','Scanning sector 04...'],['','12 nodes responding'],['warn','1 node returned an invalid signature'],['','Diagnostic stored in local event log']],
-archive:[['','ARCHIVE FRAGMENT // PN-37-04-B'],['muted','“Do not erase a record merely because it repeats.'],['muted','Sometimes repetition is the only proof that it happened.”'],['warn','AUTHOR SIGNATURE: UNRESOLVED']]
+scan:[['','Запрос к узлу 97...'],['danger','ОШИБКА 097-A: ДОСТУП ЗАПРЕЩЁН'],['warn','Идентификатор комплекса скрыт'],['','Событие записано в локальный журнал']],
+archive:[['','АРХИВНЫЙ ФРАГМЕНТ // SITE-97'],['warn','ДАННЫЕ УДАЛЁННОГО УЗЛА НЕДОСТУПНЫ.'],['muted','Запрос зарегистрирован и передан администратору.'],['danger','ДОПУСК: ОТКЛОНЁН']]
 };
 if(c==='clear'){terminal.textContent='';return}if(replies[c]){replies[c].forEach(x=>add(x[1],x[0]));return}if(c==='sudo'){add('Permission denied. Request logged.','danger');return}add('Unknown command. Type help.','warn')
 }
@@ -110,7 +110,7 @@ form.addEventListener('submit',e=>{e.preventDefault();response(input.value);inpu
 pause.addEventListener('click',()=>running?stop():start());
 document.getElementById('clear').addEventListener('click',()=>terminal.textContent='');
 document.getElementById('glitch').addEventListener('click',()=>{add('[DIAGNOSTIC] Running neural integrity scan...','bright');setTimeout(()=>add('[WARN] One response differs from archived checksum.','warn'),500);setTimeout(()=>add('[CORE] Secondary scan complete. Origin remains unresolved.','danger'),1100)});
-add('PARANORM FOUNDATION // NEURAL CORE BUILD 3.7.04','bright');add('Guest operator session established.','muted');add('Type help to display available commands.');start();
+add('PARANORM FOUNDATION // SITE-97','bright');add('ВНИМАНИЕ: комплекс имеет статус ЗАСЕКРЕЧЕНО.','warn');add('Ошибка: сведения об узле 97 недоступны для текущего уровня допуска.','danger');add('Введите help для просмотра доступных команд.','muted');start();
 })();
 </script>
 </body></html>
