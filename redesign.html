@@ -7,133 +7,59 @@
 <link href="icon.png" rel="icon">
 <title>Фонд SCP-SP — альтернативный интерфейс</title>
 <style>
-/* Дополнение к штатному оформлению SCP-SP. Базовые цвета и шрифты берутся из style.css. */
-.preview-top{background:#000;color:#fff;display:flex;justify-content:flex-end;align-items:center;gap:24px;padding:10px 18px;border-radius:10px 10px 0 0;font-size:14px}
-.preview-top a{color:#fff}.preview-top a:hover{color:#ddd}
-.preview-label{font-size:12px;color:#666;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
-.preview-title{font-size:28px;line-height:1.35;margin:0 0 18px}
+/* Локальные дополнения. Основное оформление наследуется от style.css. */
+.preview-top{background:#000;color:#fff;display:flex;justify-content:flex-end;align-items:center;gap:22px;padding:10px 18px;border-radius:10px 10px 0 0;font-size:14px}
+.preview-top a,.preview-footer a{color:#fff}.preview-box{padding:14px;background:#e9e8e8;border:2px dashed #1b1b1b;margin-bottom:22px}.preview-box h2{margin-top:0}
+.preview-warning{text-align:center;border:2px solid #1b1b1b;padding:18px;margin:0 auto 28px;max-width:680px}.preview-warning strong{font-size:25px}
 .preview-intro{padding:18px;background:#e9e8e8;border:2px dashed #1b1b1b;margin-bottom:28px}
-.preview-intro h2{margin-top:0}
-.preview-columns{display:grid;grid-template-columns:280px minmax(0,1fr);gap:35px}
-.preview-box{padding:14px;background:#e9e8e8;border:2px dashed #1b1b1b;margin-bottom:22px}
-.preview-box h2{margin-top:0}
-.preview-box ul{margin-bottom:0}
-.preview-warning{text-align:center;border:2px solid #1b1b1b;padding:18px;margin:0 auto 28px;max-width:680px}
-.preview-warning strong{font-size:25px}
-.preview-feature{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:center;padding:18px;background:#e9e8e8;border:2px solid #1b1b1b;margin:14px 0 28px}
-.preview-stamp{border:3px double #6b0000;color:#6b0000;padding:16px 8px;text-align:center;font-weight:bold;transform:rotate(-5deg)}
+.preview-title{font-size:28px;line-height:1.35;margin:0 0 14px}
+.preview-feature{padding:16px;background:#e9e8e8;border:2px solid #1b1b1b;margin:14px 0 28px}
 .preview-search{width:100%;padding:10px;border:2px solid #1b1b1b;background:#fff;color:#1b1b1b;font:inherit;margin:4px 0 14px}
-.preview-list{padding-left:24px}
-.preview-list li{padding:5px 0;border-bottom:1px solid #d0cece}
-.preview-list a{display:inline}
+.preview-list{padding-left:24px}.preview-list li{padding:5px 0;border-bottom:1px solid #d0cece}
 .preview-meta{font-size:12px;color:#555;margin:0 0 10px}
 .preview-footer{background:#000;color:#fff;padding:12px 16px;margin-top:30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}
-.preview-footer a{color:#fff}
 .preview-gate{position:fixed;inset:0;z-index:1000;background:#1b1b1b;display:flex;align-items:center;justify-content:center;padding:20px}
-.preview-gate-panel{width:min(440px,100%);background:#f4f2f2;color:#1b1b1b;padding:28px;border:3px double #1b1b1b;box-shadow:0 0 0 8px #f4f2f222}
-.preview-gate-panel h1{font-size:24px;margin:0 0 12px}
-.preview-gate-panel p{font-size:14px}
+.preview-gate-panel{width:min(440px,100%);background:#f4f2f2;color:#1b1b1b;padding:28px;border:3px double #1b1b1b}
+.preview-gate-panel h1{font-size:24px;margin:0 0 12px}.preview-gate-panel p{font-size:14px}
 .preview-gate-panel label{display:block;font-size:12px;margin:18px 0 6px}
 .preview-gate-panel input{width:100%;padding:10px;border:2px solid #1b1b1b;background:white;font:inherit}
 .preview-gate-panel button{display:block;width:100%;margin-top:12px;border:0;background:#1b1b1b;color:white;padding:11px;font:inherit;cursor:pointer}
-.preview-gate-error{color:#8b0000;min-height:20px;font-size:12px}
-.preview-hidden{display:none!important}
-@media(max-width:760px){.preview-columns{grid-template-columns:1fr;gap:10px}.preview-feature{grid-template-columns:1fr}.preview-stamp{max-width:160px;margin:5px auto;transform:none}.preview-title{font-size:23px}.preview-top{justify-content:center;flex-wrap:wrap;gap:12px}}
+.preview-gate-error{color:#8b0000;min-height:20px;font-size:12px}.preview-hidden{display:none!important}
+@media(max-width:760px){.preview-feature{grid-template-columns:1fr}.preview-title{font-size:23px}.preview-top{justify-content:center;flex-wrap:wrap;gap:12px}}
 </style>
 </head>
 <body>
-<div class="preview-gate" id="preview-gate">
- <div class="preview-gate-panel">
-  <h1>Доступ к архиву ограничен</h1>
-  <p>Эта версия сайта находится в закрытом предварительном просмотре. Введите код доступа для продолжения.</p>
-  <form id="preview-login">
-   <label for="preview-password">Код доступа</label>
-   <input id="preview-password" type="password" autocomplete="off" autofocus>
-   <button type="submit">Войти в архив</button>
-   <p class="preview-gate-error" id="preview-error" aria-live="polite"></p>
-  </form>
-  <p class="preview-meta">SCP-SP · АЛЬТЕРНАТИВНАЯ ВЕРСИЯ САЙТА</p>
- </div>
-</div>
+<div class="preview-gate" id="preview-gate"><div class="preview-gate-panel">
+<h1>Доступ к архиву ограничен</h1><p>Эта версия сайта находится в закрытом предварительном просмотре. Введите код доступа для продолжения.</p>
+<form id="preview-login"><label for="preview-password">Код доступа</label><input id="preview-password" type="password" autocomplete="off" autofocus><button type="submit">Войти в архив</button><p class="preview-gate-error" id="preview-error" aria-live="polite"></p></form>
+<p class="preview-meta">SCP-SP · АЛЬТЕРНАТИВНАЯ ВЕРСИЯ САЙТА</p></div></div>
 <div id="preview-site" class="preview-hidden">
 <header class="header-container"><a href="./"><img src="shapka.png" id="banner" alt="Фонд SCP-SP"></a></header>
-<div class="preview-top">
- <a href="publication-rules">Правила сайта</a>
- <a href="how-to-write">Автору</a>
- <a href="./">Основная версия</a>
-</div>
+<div class="preview-top"><a href="publication-rules">Правила сайта</a><a href="how-to-write">Автору</a><a href="./">Основная версия</a></div>
 <main id="main">
- <nav>
-  <div class="preview-box">
-   <h2>Информация</h2>
-   <ul>
-    <li><a href="info">О Фонде</a></li><li><a href="object-classes">Классы объектов</a></li><li><a href="access-levels">Уровни допуска</a></li><li><a href="personnel-classes">Классы персонала</a></li><li><a href="services">Внутренние службы</a></li><li><a href="sites">Учреждения Фонда</a></li><li><a href="organizations">Связанные организации</a></li>
-   </ul>
-  </div>
-  <div class="preview-box">
-   <h2>Объекты</h2>
-   <ul><li><a href="objects">Объекты SCP-SP</a></li><li><a href="objects-j">Шуточные объекты</a></li></ul>
-  </div>
-  <div class="preview-box">
-   <h2>Дополнительно</h2>
-   <ul><li><a href="publication-rules">Правила публикации</a></li><li><a href="how-to-write">Как написать объект</a></li></ul>
-  </div>
- </nav>
- <article>
-  <div class="preview-warning">
-   <p><strong>ВНИМАНИЕ</strong></p><p>ПРЕДСТАВЛЕННЫЕ ДАЛЕЕ МАТЕРИАЛЫ</p><p><strong>СТРОГО ЗАСЕКРЕЧЕНЫ</strong></p>
-   <p>ДОСТУП К ДОКУМЕНТАМ ПРЕДОСТАВЛЯЕТСЯ ТОЛЬКО УПОЛНОМОЧЕННОМУ ПЕРСОНАЛУ.</p>
-  </div>
-  <div class="preview-intro">
-   <div class="preview-label">Фонд SCP-SP · Центральный архив</div>
-   <h1 class="preview-title">Secure. Contain. Protect.</h1>
-   <p>Фонд занимается обнаружением, изучением и содержанием аномальных объектов, явлений и сущностей. Данный архив содержит документацию, сведения о подразделениях и внутренней структуре Фонда.</p>
-  </div>
-  <div class="preview-label">Выбор редакции</div>
-  <h2>Статья дня</h2>
-  <div class="preview-feature">
-   <div><p><b><a href="scp-005-sp">SCP-005-SP — Господин из отдела взысканий</a></b></p><p>Открыть документацию объекта и ознакомиться с актуальной редакцией файла.</p><p><a href="scp-005-sp">Перейти к документу →</a></p></div>
-   <div class="preview-stamp">АРХИВ<br>ФОНДА<br>SCP-SP</div>
-  </div>
-  <div class="preview-label" id="catalog">База данных · SCP-SP</div>
-  <h2>Каталог объектов</h2>
-  <p>Поиск по номеру объекта или его названию.</p>
-  <input class="preview-search" id="preview-search" type="search" placeholder="Поиск по каталогу..." aria-label="Поиск по каталогу">
-  <p class="preview-meta" id="preview-count">Загрузка каталога...</p>
-  <ul class="preview-list" id="preview-object-list"><li>Подключение к архиву...</li></ul>
-  <div class="preview-intro" style="margin-top:30px">
-   <h2>Служебные разделы</h2>
-   <ul><li><a href="services">Внутренние службы Фонда</a></li><li><a href="sites">Учреждения Фонда</a></li><li><a href="organizations">Связанные организации</a></li><li><a href="access-levels">Система уровней допуска</a></li></ul>
-  </div>
- </article>
-</main>
+<nav>
+<div class="preview-box"><h2>Информация</h2><ul>
+<li><a href="info">О Фонде</a></li><li><a href="object-classes">Классы объектов</a></li><li><a href="access-levels">Уровни допуска</a></li><li><a href="personnel-classes">Классы персонала</a></li><li><a href="services">Внутренние службы</a></li><li><a href="sites">Учреждения Фонда</a></li><li><a href="organizations">Связанные организации</a></li></ul></div>
+<div class="preview-box"><h2>Объекты</h2><ul><li><a href="objects">Объекты SCP-SP</a></li><li><a href="objects-j">Шуточные объекты</a></li></ul></div>
+<div class="preview-box"><h2>Дополнительно</h2><ul><li><a href="publication-rules">Правила публикации</a></li><li><a href="how-to-write">Как написать объект</a></li></ul></div>
+</nav>
+<article>
+<div class="preview-warning"><p><strong>ВНИМАНИЕ</strong></p><p>ПРЕДСТАВЛЕННЫЕ ДАЛЕЕ МАТЕРИАЛЫ</p><p><strong>СТРОГО ЗАСЕКРЕЧЕНЫ</strong></p><p>ДОСТУП К ДОКУМЕНТАМ ПРЕДОСТАВЛЯЕТСЯ ТОЛЬКО УПОЛНОМОЧЕННОМУ ПЕРСОНАЛУ.</p></div>
+<div class="preview-intro"><p class="preview-meta">ФОНД SCP-SP · ЦЕНТРАЛЬНЫЙ АРХИВ</p><h1 class="preview-title">Secure. Contain. Protect.</h1><p>Фонд занимается обнаружением, изучением и содержанием аномальных объектов, явлений и сущностей. Данный архив содержит документацию, сведения о подразделениях и внутренней структуре Фонда.</p></div>
+<p class="preview-meta">ВЫБОР РЕДАКЦИИ</p><h2>Статья дня</h2>
+<div class="preview-feature"><p><b><a href="scp-005-sp">SCP-005-SP — Господин из отдела взысканий</a></b></p><p>Открыть документацию объекта и ознакомиться с актуальной редакцией файла.</p><p><a href="scp-005-sp">Перейти к документу →</a></p></div>
+<p class="preview-meta" id="catalog">БАЗА ДАННЫХ · SCP-SP</p><h2>Каталог объектов</h2><p>Поиск по номеру объекта или его названию.</p>
+<input class="preview-search" id="preview-search" type="search" placeholder="Поиск по каталогу..." aria-label="Поиск по каталогу">
+<p class="preview-meta" id="preview-count">Загрузка каталога...</p><ul class="preview-list" id="preview-object-list"><li>Подключение к архиву...</li></ul>
+<div class="preview-intro" style="margin-top:30px"><h2>Служебные разделы</h2><ul><li><a href="services">Внутренние службы Фонда</a></li><li><a href="sites">Учреждения Фонда</a></li><li><a href="organizations">Связанные организации</a></li><li><a href="access-levels">Система уровней допуска</a></li></ul></div>
+</article></main>
 <div class="preview-footer"><span>© SCP-SP · Архив Фонда</span><span>Альтернативный интерфейс</span><a href="./">Вернуться на основную страницу</a></div>
 </div>
 <script>
 const PREVIEW_ACCESS_HASH="f61b4794caf6a9365b30645ef708162e615255cc41b0681b7feb5cbdbbdbcae1";
-document.getElementById("preview-login").addEventListener("submit",async function(event){
- event.preventDefault();
- const value=document.getElementById("preview-password").value;
- const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));
- const hash=Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join("");
- if(hash===PREVIEW_ACCESS_HASH){document.getElementById("preview-gate").classList.add("preview-hidden");document.getElementById("preview-site").classList.remove("preview-hidden");loadPreviewCatalog();}
- else{document.getElementById("preview-error").textContent="Неверный код доступа.";document.getElementById("preview-password").select();}
-});
+document.getElementById("preview-login").addEventListener("submit",async function(event){event.preventDefault();const value=document.getElementById("preview-password").value;const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));const hash=Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join("");if(hash===PREVIEW_ACCESS_HASH){document.getElementById("preview-gate").classList.add("preview-hidden");document.getElementById("preview-site").classList.remove("preview-hidden");loadPreviewCatalog()}else{document.getElementById("preview-error").textContent="Неверный код доступа.";document.getElementById("preview-password").select()}});
 let previewRecords=[];
-function renderPreviewCatalog(){
- const query=document.getElementById("preview-search").value.trim().toLowerCase();
- const found=previewRecords.filter(item=>(item.number+" "+item.name).toLowerCase().includes(query));
- const list=document.getElementById("preview-object-list");
- list.replaceChildren();
- document.getElementById("preview-count").textContent="Найдено записей: "+found.length+" из "+previewRecords.length;
- if(!found.length){const li=document.createElement("li");li.textContent="По вашему запросу ничего не найдено.";list.append(li);return;}
- found.forEach(item=>{const li=document.createElement("li");const a=document.createElement("a");a.href="scp-"+item.number+"-sp";a.textContent="SCP-"+item.number+"-SP — "+item.name;li.append(a);list.append(li);});
-}
-async function loadPreviewCatalog(){
- try{const response=await fetch("objects.json");if(!response.ok)throw new Error("load failed");previewRecords=await response.json();renderPreviewCatalog();}
- catch{document.getElementById("preview-count").textContent="Не удалось загрузить каталог.";document.getElementById("preview-object-list").textContent="Проверьте подключение и обновите страницу.";}
-}
+function renderPreviewCatalog(){const query=document.getElementById("preview-search").value.trim().toLowerCase();const found=previewRecords.filter(item=>(item.number+" "+item.name).toLowerCase().includes(query));const list=document.getElementById("preview-object-list");list.replaceChildren();document.getElementById("preview-count").textContent="Найдено записей: "+found.length+" из "+previewRecords.length;if(!found.length){const li=document.createElement("li");li.textContent="По вашему запросу ничего не найдено.";list.append(li);return}found.forEach(item=>{const li=document.createElement("li");const a=document.createElement("a");a.href="scp-"+item.number+"-sp";a.textContent="SCP-"+item.number+"-SP — "+item.name;li.append(a);list.append(li)})}
+async function loadPreviewCatalog(){try{const response=await fetch("objects.json");if(!response.ok)throw Error("load failed");previewRecords=await response.json();renderPreviewCatalog()}catch{document.getElementById("preview-count").textContent="Не удалось загрузить каталог.";document.getElementById("preview-object-list").textContent="Проверьте подключение и обновите страницу."}}
 document.getElementById("preview-search").addEventListener("input",renderPreviewCatalog);
-</script>
-</body>
-</html>
+</script></body></html>
