@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050906">
+<title>SITE-37 // INTERNAL TERMINAL</title>
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:dark;--green:#61ff83;--dim:#398c4b;--bg:#050906;--panel:#09120c;--line:#173a20;--red:#ff5555;--amber:#e5c45b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#102117 0,#050906 55%);color:var(--green);font-family:"JetBrains Mono","Courier New",monospace;font-size:13px;min-height:100vh}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#0005 4px);opacity:.2;z-index:5}
+.wrap{width:min(1100px,94%);margin:28px auto;position:relative}
+header,.panel{border:1px solid var(--line);background:#07100bdc;box-shadow:0 0 28px #00ff3610}
+header{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:clamp(16px,3vw,23px);letter-spacing:2px;text-shadow:0 0 12px #61ff8377}
+.sub{color:var(--dim);font-size:11px;margin-top:7px}
+.status{color:var(--green);font-size:11px;border:1px solid var(--dim);padding:7px 10px}
+.grid{display:grid;grid-template-columns:1fr 250px;gap:12px;margin-top:12px}
+.panel{padding:14px;min-width:0}
+.panel-title{color:#a6ffb7;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:12px;font-size:11px;letter-spacing:1.5px}
+#terminal{height:60vh;min-height:390px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;scrollbar-color:#245d32 #07100b;padding-right:6px}
+.line{display:block}.muted{color:#488957}.warn{color:var(--amber)}.danger{color:var(--red)}.bright{color:#b4ffc2;text-shadow:0 0 8px #61ff8366}
+.prompt{display:flex;gap:9px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.prompt span{white-space:nowrap}
+input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--green);font:inherit;caret-color:var(--green)}
+button{background:#0b1b10;color:var(--green);border:1px solid #28643a;padding:8px 10px;font:inherit;cursor:pointer}
+button:hover{background:#14351e}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stat{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #1a3b22;color:#75bd83;font-size:11px}
+.stat b{color:#b4ffc2;font-weight:400;text-align:right}
+.note{color:#578764;font-size:11px;line-height:1.6;margin-top:15px}
+footer{padding:13px 2px;color:#326c40;font-size:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side .panel{min-width:0}#terminal{height:52vh;min-height:330px}.wrap{margin:12px auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><div class="brand">SCP FOUNDATION // SITE-37</div><div class="sub">ВНУТРЕННИЙ ТЕРМИНАЛ · СЕГМЕНТ 04 · УРОВЕНЬ ДОСТУПА: 3</div></div>
+ <div class="status" id="connection">● СОЕДИНЕНИЕ СТАБИЛЬНО</div>
+</header>
+<div class="grid">
+ <section class="panel">
+  <div class="panel-title">ЛОГ СИСТЕМЫ // LIVE OUTPUT</div>
+  <div id="terminal" aria-live="polite"></div>
+  <form class="prompt" id="commandForm"><span>root@site-37:~$</span><input id="command" autocomplete="off" spellcheck="false" aria-label="Команда" placeholder="введите help для списка команд"><button>ВВОД</button></form>
+  <div class="actions"><button id="pause">ПРИОСТАНОВИТЬ ПОТОК</button><button id="clear">ОЧИСТИТЬ ЭКРАН</button><button id="glitch">ПРОВЕРКА СЕГМЕНТА</button></div>
+ </section>
+ <aside class="side">
+  <section class="panel"><div class="panel-title">СОСТОЯНИЕ УЗЛА</div>
+   <div class="stat"><span>ЯДРО</span><b>ONLINE</b></div><div class="stat"><span>СЕТЬ</span><b>ЗАЩИЩЕНА</b></div><div class="stat"><span>КОНТЕЙНМЕНТ</span><b id="containment">НОРМА</b></div><div class="stat"><span>СЕКТОР D</span><b>ИЗОЛИРОВАН</b></div><div class="stat"><span>ТЕКУЩИЙ ПРОЦЕСС</span><b id="process">SYNC-37</b></div>
+  </section>
+  <section class="panel"><div class="panel-title">ЗАМЕТКА ОПЕРАТОРУ</div><div class="note">Не закрывайте соединение во время синхронизации.<br><br>Некоторые записи доступны только через командную строку.<br><br>Если терминал сообщает о неизвестном процессе — проверьте журнал событий.</div></section>
+ </aside>
+</div>
+<footer><span>FOUNDATION INTERNAL NETWORK // SITE-37</span><span>UNAUTHORIZED ACCESS WILL BE LOGGED</span></footer>
+</div>
+<script>
+(()=>{
+const terminal=document.getElementById('terminal'),form=document.getElementById('commandForm'),input=document.getElementById('command'),pause=document.getElementById('pause');
+let running=true,timer=null,count=0;
+const stamps=['01:14:08','01:14:12','01:14:19','01:14:23','01:14:31','01:14:46','01:15:02','01:15:11'];
+const events=[
+()=>['muted','[SYS] Проверка целостности архивного сегмента: OK'],
+()=>['','[NET] Внутренний узел SITE-37 синхронизирован'],
+()=>['','[SEC] Обновлены ключи локальной авторизации'],
+()=>['muted','[LOG] Архивная запись #'+(3700+Math.floor(Math.random()*899))+' индексирована'],
+()=>['warn','[WARN] Обнаружен незавершённый запрос к архиву сектора 04'],
+()=>['','[SYS] Фоновая задача MEM-RESTORE завершена'],
+()=>['muted','[CAM] Канал наблюдения '+(1+Math.floor(Math.random()*12))+' отвечает'],
+()=>['','[NET] Пакет телеметрии принят: '+(Math.floor(Math.random()*8000)+1000)+' bytes'],
+()=>['warn','[CONTAINMENT] Повторная проверка периметра запрошена'],
+()=>['','[SYS] Температура серверного блока в пределах нормы'],
+()=>['muted','[ARCHIVE] Сверка контрольных сумм: '+Math.random().toString(16).slice(2,10).toUpperCase()],
+()=>['danger','[UNKNOWN] Источник сигнала не определён. Повторная проверка...']
+];
+function add(text,kind=''){const row=document.createElement('div');row.className='line '+kind;row.textContent=text;terminal.appendChild(row);while(terminal.children.length>180)terminal.removeChild(terminal.firstChild);terminal.scrollTop=terminal.scrollHeight}
+function tick(){if(!running)return;count++;const event=events[Math.floor(Math.random()*events.length)]();const time=stamps[Math.floor(Math.random()*stamps.length)];add('['+time+'] '+event[1],event[0]);if(count%13===0)add('> heartbeat // '+new Date().toLocaleTimeString('ru-RU')+' // OK','muted');timer=setTimeout(tick,650+Math.random()*1250)}
+function start(){if(timer)clearTimeout(timer);running=true;pause.textContent='ПРИОСТАНОВИТЬ ПОТОК';tick()}
+function stop(){running=false;if(timer)clearTimeout(timer);pause.textContent='ВОЗОБНОВИТЬ ПОТОК'}
+function response(cmd){const c=cmd.trim().toLowerCase();add('root@site-37:~$ '+cmd,'bright');if(!c)return;
+const replies={
+help:[['','ДОСТУПНЫЕ КОМАНДЫ:'],['','help       — список команд'],['','status     — состояние узла'],['','whoami     — текущая учётная запись'],['','logs       — последние события'],['','scan       — проверка сегмента'],['','archive    — открыть фрагмент архива'],['','clear      — очистить терминал']],
+status:[['','NODE: SITE-37 / ONLINE'],['','CONTAINMENT: NOMINAL'],['','ARCHIVE LINK: ACTIVE'],['','UNRESOLVED EVENTS: 01']],
+whoami:[['','ОПЕРАТОР: GUEST-37'],['','СЕАНС: ЛОКАЛЬНЫЙ ПРЕДПРОСМОТР'],['warn','ПОЛНЫЙ ПРОФИЛЬ ДОСТУПА НЕ ЗАГРУЖЕН']],
+logs:[['muted','01:12:44 — архивный сектор синхронизирован'],['muted','01:13:02 — запрос доступа отклонён'],['warn','01:13:09 — неизвестный процесс завершил соединение'],['','01:13:10 — соединение восстановлено']],
+scan:[['','Сканирование сегмента 04...'],['','12 узлов отвечают'],['warn','1 узел не передаёт идентификатор'],['','Результат сохранён в локальном журнале']],
+archive:[['','АРХИВНЫЙ ФРАГМЕНТ // 37-04-B'],['muted','«Не удаляйте запись только потому, что она повторяется.'],['muted','Иногда повторение — единственное подтверждение события».'],['warn','ПОДПИСЬ АВТОРА: НЕ УСТАНОВЛЕНА']],
+};
+if(c==='clear'){terminal.textContent='';return}
+if(replies[c]){replies[c].forEach(x=>add(x[1],x[0]));return}
+if(c==='sudo'){add('Недостаточно прав. Запрос записан.','danger');return}
+add('Неизвестная команда. Введите help.','warn')
+}
+form.addEventListener('submit',e=>{e.preventDefault();response(input.value);input.value=''});
+pause.addEventListener('click',()=>running?stop():start());
+document.getElementById('clear').addEventListener('click',()=>terminal.textContent='');
+document.getElementById('glitch').addEventListener('click',()=>{add('[DIAGNOSTIC] Проверка сегмента 04...','bright');setTimeout(()=>add('[WARN] Один ответ не совпадает с архивной копией.','warn'),500);setTimeout(()=>add('[SYS] Повторная проверка завершена. Причина не установлена.','danger'),1100)});
+add('SITE-37 INTERNAL TERMINAL // BUILD 3.7.04','bright');
+add('Авторизация гостевого сеанса выполнена.','muted');
+add('Введите help для просмотра доступных команд.');
+start();
+})();
+</script>
+</body>
+</html>
