@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070910"><title>PARANORM FOUNDATION // SITE-37</title>
+<style>
+:root{color-scheme:dark;--bg:#070910;--panel:#0d1220;--line:#202b42;--cyan:#5df6d2;--blue:#6c8cff;--violet:#a58bff;--muted:#75839d;--red:#ff667f;--amber:#f2c879}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#172b43 0,transparent 55%),linear-gradient(145deg,#070910,#090d18 55%,#080b13);color:#d9e7f5;font:13px/1.6 "JetBrains Mono","Courier New",monospace}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#8ca9ff08 1px,transparent 1px),linear-gradient(90deg,#8ca9ff08 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.shell{width:min(1200px,94%);margin:28px auto;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 20px;border:1px solid #293650;background:#0b1020d9;box-shadow:0 12px 50px #0007;border-radius:12px}
+.identity{display:flex;align-items:center;gap:18px;min-width:0}.logo{width:88px;height:112px;object-fit:contain;filter:drop-shadow(0 0 15px #00ff6650)}
+.wordmark{font:600 clamp(17px,3vw,25px)/1.1 Georgia,serif;letter-spacing:3px;color:#67ff8b;text-shadow:0 0 18px #00e85a66}.wordmark small{display:block;font:11px/1.8 "Courier New",monospace;letter-spacing:2px;color:#91a4bc;margin-top:8px}
+.connection{font-size:10px;color:var(--cyan);border:1px solid #2e7e7b;padding:8px 11px;border-radius:6px;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.metric,.panel{background:linear-gradient(145deg,#10182aeb,#0a101ceF);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 35px #0004}
+.metric{padding:12px 14px}.metric span{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px}.metric b{display:block;color:var(--cyan);font-size:17px;font-weight:500;margin-top:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px}
+.panel{padding:15px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:12px}
+.panel-head strong{font-size:11px;letter-spacing:1.5px;color:#c7d7f0;font-weight:500}.live{color:var(--cyan);font-size:9px;letter-spacing:1px}.pulse{display:inline-block;width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-right:6px;box-shadow:0 0 10px var(--cyan);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.25;box-shadow:0 0 2px var(--cyan)}}
+#terminal{height:56vh;min-height:390px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;color:#a8b8ce;scrollbar-color:#344b70 #0b1120;padding-right:6px}
+.line{display:block}.muted{color:#667c9c}.warn{color:var(--amber)}.danger{color:var(--red)}.bright{color:var(--cyan);text-shadow:0 0 10px #5df6d255}
+.prompt{display:flex;align-items:center;gap:9px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.prompt span{color:var(--violet);white-space:nowrap}
+input{flex:1;min-width:0;background:#080d18;border:1px solid #263752;border-radius:6px;padding:10px;color:var(--cyan);outline:none;font:inherit}input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #5df6d21c}
+button{border:1px solid #36527b;background:linear-gradient(135deg,#152440,#10192b);color:#b9d1f4;border-radius:6px;padding:9px 11px;font:10px "Courier New",monospace;letter-spacing:1px;cursor:pointer}button:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 18px #5df6d21c}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.side-block{padding:11px 0;border-bottom:1px solid #202b42}.side-block:last-child{border:0}.side-label{color:var(--muted);font-size:9px;letter-spacing:1.2px}.side-value{display:flex;justify-content:space-between;gap:10px;color:#d6e4f7;margin-top:3px}.ok{color:var(--cyan)}.warn-text{color:var(--amber)}
+.visual{height:74px;display:flex;align-items:end;gap:4px;padding:10px 0 3px}.visual i{display:block;flex:1;height:var(--h);background:linear-gradient(to top,var(--blue),var(--cyan));border-radius:3px 3px 0 0;opacity:.8;animation:bars 1.4s ease-in-out infinite alternate}.visual i:nth-child(2n){animation-delay:.3s}.visual i:nth-child(3n){animation-delay:.7s}@keyframes bars{to{height:var(--h2);opacity:.45}}
+.hint{font-size:10px;color:#7e90aa;line-height:1.8;margin-top:9px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 3px;color:#52637d;font-size:9px;letter-spacing:1px}
+@media(max-width:780px){.shell{margin:12px auto}.top{align-items:flex-start}.logo{width:65px;height:90px}.connection{font-size:8px}.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}#terminal{height:50vh;min-height:320px}.side-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+</style>
+</head>
+<body><main class="shell">
+<header class="top">
+ <div class="identity">
+  <svg class="logo" viewBox="0 0 360 470" role="img" aria-label="PARANORM FOUNDATION logo">
+   <defs><clipPath id="orb"><circle cx="180" cy="158" r="151"/></clipPath></defs>
+   <g fill="#00e94f" clip-path="url(#orb)">
+    <circle cx="180" cy="158" r="151"/>
+    <path fill="#070910" d="M0 25h360v11H0zm0 28h360v11H0zm0 28h360v11H0zm0 28h360v11H0zm0 28h360v11H0zm0 28h360v11H0zm0 28h360v11H0zm0 28h360v11H0zm0 28h360v11H0zm0 28h360v11H0z"/>
+    <path fill="#070910" d="M172 82 C125 89 92 126 86 177 C129 174 165 147 172 82Z M188 82 C235 89 268 126 274 177 C231 174 195 147 188 82Z M86 198 C92 249 125 286 172 293 C165 228 129 201 86 198Z M274 198 C268 249 235 286 188 293 C195 228 231 201 274 198Z"/>
+   </g>
+   <text x="180" y="385" text-anchor="middle" fill="#00e94f" font-family="Georgia,serif" font-size="48" letter-spacing="3">PARANORM</text>
+   <text x="180" y="426" text-anchor="middle" fill="#00e94f" font-family="Georgia,serif" font-size="29" letter-spacing="2">FOUNDATION</text>
+  </svg>
+  <div class="wordmark">INTERNAL NETWORK<small>SITE-37 / COGNITIVE SYSTEMS DIVISION</small></div>
+ </div>
+ <div class="connection" id="connection"><span class="pulse"></span>SECURE LINK ACTIVE</div>
+</header>
+<section class="metrics">
+ <div class="metric"><span>NETWORK STATUS</span><b>ONLINE</b></div><div class="metric"><span>ACTIVE NODES</span><b id="nodes">037</b></div><div class="metric"><span>THREAT INDEX</span><b id="threat">LOW</b></div><div class="metric"><span>AI CORE</span><b>RUNNING</b></div>
+</section>
+<div class="layout">
+ <section class="panel">
+  <div class="panel-head"><strong>NEURAL CORE // LIVE SYSTEM STREAM</strong><span class="live"><i class="pulse"></i>LIVE FEED</span></div>
+  <div id="terminal" aria-live="polite"></div>
+  <form class="prompt" id="commandForm"><span>operator@paranorm:~$</span><input id="command" autocomplete="off" spellcheck="false" aria-label="Команда" placeholder="type 'help' to access command list"><button>EXECUTE</button></form>
+  <div class="actions"><button id="pause">PAUSE STREAM</button><button id="clear">CLEAR CONSOLE</button><button id="glitch">RUN DIAGNOSTICS</button></div>
+ </section>
+ <aside class="panel">
+  <div class="panel-head"><strong>CORE TELEMETRY</strong><span class="live">SYS.37</span></div>
+  <div class="side-grid">
+   <div class="side-block"><div class="side-label">CONTAINMENT GRID</div><div class="side-value"><span>Perimeter</span><b class="ok">STABLE</b></div></div>
+   <div class="side-block"><div class="side-label">ARCHIVE CLUSTER</div><div class="side-value"><span>Index</span><b class="ok">SYNCED</b></div></div>
+   <div class="side-block"><div class="side-label">AI PROCESS LOAD</div><div class="side-value"><span>Neural activity</span><b id="load">42.8%</b></div><div class="visual" aria-hidden="true"><i style="--h:35%;--h2:75%"></i><i style="--h:70%;--h2:42%"></i><i style="--h:48%;--h2:88%"></i><i style="--h:90%;--h2:38%"></i><i style="--h:55%;--h2:78%"></i><i style="--h:32%;--h2:65%"></i><i style="--h:78%;--h2:44%"></i><i style="--h:46%;--h2:92%"></i><i style="--h:64%;--h2:35%"></i><i style="--h:38%;--h2:70%"></i><i style="--h:85%;--h2:50%"></i><i style="--h:52%;--h2:80%"></i></div></div>
+   <div class="side-block"><div class="side-label">CURRENT PROCESS</div><div class="side-value"><span id="process">PATTERN_ANALYSIS</span><b class="ok">ACTIVE</b></div></div>
+   <div class="side-block"><div class="side-label">ANOMALOUS SIGNAL</div><div class="side-value"><span>Sector 04</span><b class="warn-text">UNRESOLVED</b></div></div>
+  </div>
+  <div class="hint">SYSTEM MESSAGE: All neural processes are simulated locally. Unknown signals are retained in the event log for operator review.</div>
+ </aside>
+</div>
+<footer><span>PARANORM FOUNDATION // SITE-37</span><span>AUTHORIZED PERSONNEL ONLY · SESSION MONITORED</span></footer>
+</main>
+<script>
+(()=>{
+const terminal=document.getElementById('terminal'),form=document.getElementById('commandForm'),input=document.getElementById('command'),pause=document.getElementById('pause');
+let running=true,timer=null,count=0;
+const events=[
+()=>['muted','[CORE] Neural pattern cache refreshed successfully'],
+()=>['','[NET] Secure relay handshake completed // node '+(10+Math.floor(Math.random()*80))],
+()=>['','[AI] Predictive model recalibrated: confidence '+(91+Math.random()*8).toFixed(2)+'%'],
+()=>['muted','[ARCHIVE] Record PN-'+(3700+Math.floor(Math.random()*899))+' indexed'],
+()=>['warn','[SENSOR] Unclassified signal detected in remote sector 04'],
+()=>['','[CORE] Background process MEMORY_RECONCILIATION completed'],
+()=>['muted','[CAM] Surveillance channel '+(1+Math.floor(Math.random()*12))+' heartbeat received'],
+()=>['','[DATA] Telemetry packet received: '+(1000+Math.floor(Math.random()*8000))+' bytes'],
+()=>['warn','[CONTAINMENT] Perimeter verification requested'],
+()=>['','[AI] Cognitive load normalized'],
+()=>['muted','[HASH] '+Math.random().toString(16).slice(2,14).toUpperCase()+' // checksum valid'],
+()=>['danger','[UNKNOWN] Signal origin cannot be resolved. Tracking continues...']
+];
+function add(text,kind=''){const row=document.createElement('div');row.className='line '+kind;row.textContent=text;terminal.appendChild(row);while(terminal.children.length>180)terminal.removeChild(terminal.firstChild);terminal.scrollTop=terminal.scrollHeight}
+function tick(){if(!running)return;count++;const event=events[Math.floor(Math.random()*events.length)]();add('['+new Date().toLocaleTimeString('en-GB')+'] '+event[1],event[0]);document.getElementById('load').textContent=(28+Math.random()*48).toFixed(1)+'%';if(count%11===0)add('> neural heartbeat // '+count+' cycles // nominal','muted');timer=setTimeout(tick,600+Math.random()*1100)}
+function start(){if(timer)clearTimeout(timer);running=true;pause.textContent='PAUSE STREAM';tick()}
+function stop(){running=false;if(timer)clearTimeout(timer);pause.textContent='RESUME STREAM'}
+function response(cmd){const c=cmd.trim().toLowerCase();add('operator@paranorm:~$ '+cmd,'bright');if(!c)return;
+const replies={
+help:[['','AVAILABLE COMMANDS:'],['','help       — command reference'],['','status     — core telemetry'],['','whoami     — operator profile'],['','logs       — recent system events'],['','scan       — scan sector 04'],['','archive    — retrieve archive fragment'],['','clear      — clear console']],
+status:[['','CORE: ONLINE'],['','CONTAINMENT GRID: STABLE'],['','ARCHIVE CLUSTER: SYNCED'],['','UNRESOLVED SIGNALS: 01']],
+whoami:[['','OPERATOR: GUEST-37'],['','SESSION: LOCAL SIMULATION'],['warn','FULL CREDENTIAL PROFILE UNAVAILABLE']],
+logs:[['muted','01:12:44 — archive cluster synchronized'],['muted','01:13:02 — access request rejected'],['warn','01:13:09 — unknown process terminated connection'],['','01:13:10 — secure relay restored']],
+scan:[['','Scanning sector 04...'],['','12 nodes responding'],['warn','1 node returned an invalid signature'],['','Diagnostic stored in local event log']],
+archive:[['','ARCHIVE FRAGMENT // PN-37-04-B'],['muted','“Do not erase a record merely because it repeats.'],['muted','Sometimes repetition is the only proof that it happened.”'],['warn','AUTHOR SIGNATURE: UNRESOLVED']]
+};
+if(c==='clear'){terminal.textContent='';return}if(replies[c]){replies[c].forEach(x=>add(x[1],x[0]));return}if(c==='sudo'){add('Permission denied. Request logged.','danger');return}add('Unknown command. Type help.','warn')
+}
+form.addEventListener('submit',e=>{e.preventDefault();response(input.value);input.value=''});
+pause.addEventListener('click',()=>running?stop():start());
+document.getElementById('clear').addEventListener('click',()=>terminal.textContent='');
+document.getElementById('glitch').addEventListener('click',()=>{add('[DIAGNOSTIC] Running neural integrity scan...','bright');setTimeout(()=>add('[WARN] One response differs from archived checksum.','warn'),500);setTimeout(()=>add('[CORE] Secondary scan complete. Origin remains unresolved.','danger'),1100)});
+add('PARANORM FOUNDATION // NEURAL CORE BUILD 3.7.04','bright');add('Guest operator session established.','muted');add('Type help to display available commands.');start();
+})();
+</script>
+</body></html>
