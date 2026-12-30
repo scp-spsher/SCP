@@ -100,16 +100,12 @@ function start(){if(timer)clearTimeout(timer);running=true;pause.textContent='PA
 function stop(){running=false;if(timer)clearTimeout(timer);pause.textContent='RESUME STREAM'}
 function response(cmd){const c=cmd.trim().toLowerCase();add('operator@paranorm:~$ '+cmd,'bright');if(!c)return;
 const replies={
-help:[['','AVAILABLE COMMANDS:'],['','help       — command reference'],['','status     — operation status'],['','whoami     — operator profile'],['','logs       — recent system events'],['','scan       — search for Zone-37'],['','archive    — retrieve archive fragment'],['','briefing   — current collection brief'],['','sources    — source registry status'],['','recover    — inspect latest recovered file'],['','site97     — request classified facility record'],['','clear      — clear console']],
+help:[['','AVAILABLE COMMANDS:'],['','help       — command reference'],['','status     — operation status'],['','whoami     — operator profile'],['','logs       — recent system events'],['','scan       — search for Zone-37'],['','archive    — retrieve archive fragment'],['','clear      — clear console']],
 status:[['','PARANORM: INDEPENDENT INTELLIGENCE COLLECTION'],['','PRIMARY TASK: ACQUIRE AND VERIFY THIRD-PARTY INFORMATION'],['warn','ZONE-37: LOCATION UNRESOLVED'],['danger','ZONE-37: LAST SIGNAL LOST'],['warn','SITE-97: SEPARATE CLASSIFIED FACILITY'],['','ARCHIVE: LIMITED ACCESS']],
 whoami:[['','OPERATOR: GUEST-37'],['','SESSION: LOCAL SIMULATION'],['warn','FULL CREDENTIAL PROFILE UNAVAILABLE']],
 logs:[['muted','08:41:12 — external document fragment received'],['muted','08:42:03 — archive references cross-checked'],['warn','08:42:19 — source identity could not be verified'],['danger','08:43:01 — Zone-37 trace interrupted'],['','08:43:17 — recovered material moved to review queue']],
 scan:[['','Initiating ZONE-37 search...'],['danger','ERROR Z37-04: LOCATION NOT FOUND'],['warn','Signal trace interrupted before identification'],['','Search attempt recorded in local system log']],
-archive:[['','ARCHIVE FRAGMENT // COLLECTION FILE'],['','Recovered material: partial internal correspondence'],['warn','Origin: unverified // source tag removed'],['muted','Document metadata preserved for analysis.'],['danger','Related Zone-37 reference remains unresolved']],
-briefing:[['','CURRENT COLLECTION BRIEF'],['','PARANORM retrieves information from protected facilities and closed information systems.'],['','Recovered records are compared, indexed and forwarded for internal analysis.'],['warn','Current priority: establish the location of ZONE-37.'],['danger','No verified coordinates are available.']],
-sources:[['','SOURCE REGISTRY'],['','External source records: INDEXED'],['warn','Verified identities: PARTIAL'],['','Unattributed material: QUARANTINED'],['muted','Source identities are withheld from this session.']],
-recover:[['','LATEST RECOVERY // FILE PN-4812'],['','Document fragments: 6'],['','Metadata records: 14'],['warn','Original source: NOT CONFIRMED'],['','Review status: PENDING']],
-site97:[['','FACILITY RECORD // SITE-97'],['danger','ERROR 097-A: ACCESS DENIED'],['warn','This facility record is sealed under a separate classification.'],['','No further information is available to this session.']]
+archive:[['','ARCHIVE FRAGMENT // COLLECTION FILE'],['','Recovered material: partial internal correspondence'],['warn','Origin: unverified // source tag removed'],['muted','Document metadata preserved for analysis.'],['danger','Related Zone-37 reference remains unresolved']]
 };
 if(c==='clear'){terminal.textContent='';return}if(replies[c]){replies[c].forEach(x=>add(x[1],x[0]));return}if(c==='sudo'){add('Permission denied. Request logged.','danger');return}add('Unknown command. Type help.','warn')
 }
