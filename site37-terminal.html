@@ -63,31 +63,49 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 const terminal=document.getElementById('terminal'),form=document.getElementById('commandForm'),input=document.getElementById('command'),pause=document.getElementById('pause');
 let running=true,timer=null,count=0;
 const events=[
-()=>['muted','[CORE] Neural pattern cache refreshed successfully'],
-()=>['','[NET] Secure relay handshake completed // node '+(10+Math.floor(Math.random()*80))],
-()=>['','[AI] Predictive model recalibrated: confidence '+(91+Math.random()*8).toFixed(2)+'%'],
-()=>['muted','[ARCHIVE] Record PN-'+(3700+Math.floor(Math.random()*899))+' indexed'],
-()=>['danger','[SITE-97] ACCESS ERROR 097-A // CLASSIFIED FACILITY'],
-()=>['','[CORE] Background process MEMORY_RECONCILIATION completed'],
-()=>['muted','[CAM] Surveillance channel '+(1+Math.floor(Math.random()*12))+' heartbeat received'],
-()=>['','[DATA] Telemetry packet received: '+(1000+Math.floor(Math.random()*8000))+' bytes'],
-()=>['warn','[SECURITY] Request for facility data rejected'],
-()=>['','[AI] Cognitive load normalized'],
-()=>['muted','[HASH] '+Math.random().toString(16).slice(2,14).toUpperCase()+' // checksum valid'],
-()=>['danger','[SITE-97] Ответ узла скрыт протоколом секретности']
-];
+()=>['muted','[INTEL] Incoming document fragment received from an external source'],
+()=>['','[RELAY] Encrypted transfer complete // source identity withheld'],
+()=>['warn','[ACCESS] Protected archive rejected the initial request'],
+()=>['','[FIELD] Retrieval report uploaded // operation file PN-'+(2100+Math.floor(Math.random()*7800))],
+()=>['muted','[ARCHIVE] Cross-reference complete // 3 records require manual review'],
+()=>['danger','[ZONE-37] Search trace detected // origin cannot be confirmed'],
+()=>['warn','[ZONE-37] Coordinates returned as NULL // data integrity failure'],
+()=>['','[ANALYSIS] Recovered document contains references to an unlisted facility'],
+()=>['muted','[INTEL] Source material classified as THIRD-PARTY INTERNAL'],
+()=>['warn','[COUNTERMEASURE] External archive changed during retrieval'],
+()=>['','[RELAY] Secondary route established // packet sequence restored'],
+()=>['danger','[SITE-97] ACCESS ERROR 097-A // FACILITY RECORD SEALED'],
+()=>['muted','[DOSSIER] Personnel references extracted // names redacted'],
+()=>['','[ARCHIVE] Duplicate records consolidated // original copies preserved'],
+()=>['warn','[FIELD] Contact window closed before verification'],
+()=>['','[ANALYSIS] Comparing recovered floor plans with archived references'],
+()=>['danger','[ZONE-37] Signal lost during location correlation'],
+()=>['muted','[INTEL] New lead added to the unresolved locations register'],
+()=>['','[DOCUMENT] Metadata recovered // document body remains unreadable'],
+()=>['warn','[SECURITY] Request logged by the remote host // response withheld'],
+()=>['','[RETRIEVAL] Evidence package sealed and forwarded for review'],
+()=>['muted','[INDEX] External organization registry updated'],
+()=>['danger','[ZONE-37] Search returned conflicting location records'],
+()=>['','[SOURCE] Provenance check complete // origin remains unverified'],
+()=>['warn','[ARCHIVE] Restricted attachment requires senior authorization'],
+()=>['','[OPERATIONS] Collection summary added to the internal queue'],
+()=>['muted','[RESEARCH] Three unrelated references removed from the lead list'],
+()=>['danger','[SITE-97] CLASSIFIED // NO FURTHER DETAILS AVAILABLE'],
+()=>['','[RELAY] Delayed transmission received // timestamp integrity uncertain'],
+()=>['warn','[ZONE-37] Recovered coordinates do not resolve to a valid location']
+]
 function add(text,kind=''){const row=document.createElement('div');row.className='line '+kind;row.textContent=text;terminal.appendChild(row);while(terminal.children.length>180)terminal.removeChild(terminal.firstChild);terminal.scrollTop=terminal.scrollHeight}
-function tick(){if(!running)return;count++;const event=events[Math.floor(Math.random()*events.length)]();add('['+new Date().toLocaleTimeString('en-GB')+'] '+event[1],event[0]);if(count%11===0)add('> neural heartbeat // '+count+' cycles // nominal','muted');timer=setTimeout(tick,600+Math.random()*1100)}
+function tick(){if(!running)return;count++;const event=events[Math.floor(Math.random()*events.length)]();add('['+new Date().toLocaleTimeString('en-GB')+'] '+event[1],event[0]);if(count%9===0)add('> collection queue updated // pending review: '+(1+Math.floor(Math.random()*6)),'muted');timer=setTimeout(tick,600+Math.random()*1100)}
 function start(){if(timer)clearTimeout(timer);running=true;pause.textContent='PAUSE STREAM';tick()}
 function stop(){running=false;if(timer)clearTimeout(timer);pause.textContent='RESUME STREAM'}
 function response(cmd){const c=cmd.trim().toLowerCase();add('operator@paranorm:~$ '+cmd,'bright');if(!c)return;
 const replies={
-help:[['','AVAILABLE COMMANDS:'],['','help       — command reference'],['','status     — network status'],['','whoami     — operator profile'],['','logs       — recent system events'],['','scan       — search for Zone-37'],['','archive    — retrieve archive fragment'],['','clear      — clear console']],
-status:[['','ZONE-37: SEARCHING'],['warn','SITE-97: CLASSIFIED'],['danger','ZONE-37: SIGNAL LOST'],['warn','ARCHIVE: RESTRICTED']],
+help:[['','AVAILABLE COMMANDS:'],['','help       — command reference'],['','status     — operation status'],['','whoami     — operator profile'],['','logs       — recent system events'],['','scan       — search for Zone-37'],['','archive    — retrieve archive fragment'],['','briefing   — current collection brief'],['','sources    — source registry status'],['','recover    — inspect latest recovered file'],['','site97     — request classified facility record'],['','clear      — clear console']],
+status:[['','PARANORM: INDEPENDENT INTELLIGENCE COLLECTION'],['','PRIMARY TASK: ACQUIRE AND VERIFY THIRD-PARTY INFORMATION'],['warn','ZONE-37: LOCATION UNRESOLVED'],['danger','ZONE-37: LAST SIGNAL LOST'],['warn','SITE-97: SEPARATE CLASSIFIED FACILITY'],['','ARCHIVE: LIMITED ACCESS']],
 whoami:[['','OPERATOR: GUEST-37'],['','SESSION: LOCAL SIMULATION'],['warn','FULL CREDENTIAL PROFILE UNAVAILABLE']],
-logs:[['muted','01:12:44 — Zone-37 search resumed'],['muted','01:13:02 — signal trace detected'],['warn','01:13:09 — trace lost before location confirmation'],['','01:13:10 — search relay restored']],
+logs:[['muted','08:41:12 — external document fragment received'],['muted','08:42:03 — archive references cross-checked'],['warn','08:42:19 — source identity could not be verified'],['danger','08:43:01 — Zone-37 trace interrupted'],['','08:43:17 — recovered material moved to review queue']],
 scan:[['','Initiating ZONE-37 search...'],['danger','ERROR Z37-04: LOCATION NOT FOUND'],['warn','Signal trace interrupted before identification'],['','Search attempt recorded in local system log']],
-archive:[['','ARCHIVE FRAGMENT // ZONE-37'],['warn','LOCATION DATA CORRUPTED OR WITHHELD.'],['muted','Last trace forwarded to internal analysis.'],['danger','SEARCH STATUS: UNRESOLVED']]
+archive:[['','ARCHIVE FRAGMENT // COLLECTION FILE'],['','Recovered material: partial internal correspondence'],['warn','Origin: unverified // source tag removed'],['muted','Document metadata preserved for analysis.'],['danger','Related Zone-37 reference remains unresolved']]
 };
 if(c==='clear'){terminal.textContent='';return}if(replies[c]){replies[c].forEach(x=>add(x[1],x[0]));return}if(c==='sudo'){add('Permission denied. Request logged.','danger');return}add('Unknown command. Type help.','warn')
 }
@@ -95,7 +113,7 @@ form.addEventListener('submit',e=>{e.preventDefault();response(input.value);inpu
 pause.addEventListener('click',()=>running?stop():start());
 document.getElementById('clear').addEventListener('click',()=>terminal.textContent='');
 document.getElementById('glitch').addEventListener('click',()=>{add('[DIAGNOSTIC] Running neural integrity scan...','bright');setTimeout(()=>add('[WARN] One response differs from archived checksum.','warn'),500);setTimeout(()=>add('[CORE] Secondary scan complete. Origin remains unresolved.','danger'),1100)});
-add('PARANORM // INTERNAL NETWORK','bright');add('ZONE-37: SEARCH IN PROGRESS // SIGNAL NOT LOCATED.','muted');add('SITE-97: SECONDARY FACILITY // STATUS: CLASSIFIED.','warn');add('ZONE-37 SEARCH: NO VERIFIED LOCATION DATA.','danger');add('Type help to display available commands.','muted');start();
+add('PARANORM // INTERNAL NETWORK','bright');add('INDEPENDENT INTELLIGENCE COLLECTION SYSTEM // SESSION OPEN','muted');add('PRIMARY OBJECTIVE: RETRIEVE AND VERIFY RESTRICTED INFORMATION.','');add('ZONE-37: ACTIVE SEARCH // LOCATION NOT CONFIRMED.','danger');add('SITE-97: SEPARATE CLASSIFIED FACILITY // RECORD SEALED.','warn');add('EXTERNAL SOURCE MATERIAL: REVIEW QUEUE ACTIVE.','muted');add('Type help to display available commands.','muted');start();
 })();
 </script>
 </body></html>
