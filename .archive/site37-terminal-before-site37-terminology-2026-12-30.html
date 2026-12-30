@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070910"><title>PARANORM // SITE-37</title>
+<style>
+:root{color-scheme:dark;--bg:#070910;--panel:#0d1220;--line:#202b42;--cyan:#5df6d2;--blue:#6c8cff;--violet:#a58bff;--muted:#75839d;--red:#ff667f;--amber:#f2c879}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#050805;color:#b9ffc4;font:13px/1.6 "JetBrains Mono","Courier New",monospace}
+
+.shell{width:min(1120px,94%);margin:20px auto;position:relative}
+.top{display:block;text-align:center;padding:12px 0 18px;border:0;border-bottom:1px solid #1b4825;background:#050805;box-shadow:none;border-radius:0}
+.identity{display:block;min-width:0}.logo{display:block;width:min(100%,760px);height:auto;max-height:420px;object-fit:contain;margin:0 auto;filter:none}
+.wordmark{display:none}
+.connection{display:block;margin:4px auto 0;font-size:10px;color:#61ff83;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 12px;border-top:1px solid #1b4825;border-bottom:1px solid #1b4825}
+.metric,.panel{background:#070d08;border:1px solid #1b4825;border-radius:0;box-shadow:none}
+.metric{padding:9px 12px;border:0;border-right:1px solid #1b4825}.metric span{display:block;color:#528a5d;font-size:9px;letter-spacing:1px}.metric b{display:block;color:#8cff9e;font-size:14px;font-weight:400;margin-top:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.panel{padding:14px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:12px}
+.panel-head strong{font-size:11px;letter-spacing:1px;color:#a6eeb1;font-weight:400}.live{color:var(--cyan);font-size:9px;letter-spacing:1px}.pulse{display:inline-block;width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-right:6px;box-shadow:0 0 10px var(--cyan);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.25;box-shadow:0 0 2px var(--cyan)}}
+#terminal{height:56vh;min-height:390px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;color:#a8b8ce;scrollbar-color:#344b70 #0b1120;padding-right:6px}
+.line{display:block}.muted{color:#667c9c}.warn{color:var(--amber)}.danger{color:var(--red)}.bright{color:var(--cyan);text-shadow:0 0 10px #5df6d255}
+.prompt{display:flex;align-items:center;gap:9px;margin-top:12px;padding-top:12px;border-top:1px solid #1b4825}.prompt span{color:#61ff83;white-space:nowrap}
+input{flex:1;min-width:0;background:#030603;border:1px solid #24552e;border-radius:0;padding:10px;color:#8cff9e;outline:none;font:inherit}input:focus{border-color:#61ff83;box-shadow:none}
+button{border:1px solid #28643a;background:#081109;color:#9dffad;border-radius:0;padding:9px 11px;font:10px "Courier New",monospace;letter-spacing:1px;cursor:pointer}button:hover{border-color:#61ff83;color:#61ff83;box-shadow:none}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.side-block{padding:11px 0;border-bottom:1px solid #1b4825}.side-block:last-child{border:0}.side-label{color:#528a5d;font-size:9px;letter-spacing:1px}.side-value{display:flex;justify-content:space-between;gap:10px;color:#b9ffc4;margin-top:3px}.ok{color:var(--cyan)}.warn-text{color:var(--amber)}
+
+.hint{font-size:10px;color:#528a5d;line-height:1.8;margin-top:9px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 3px;color:#477a50;font-size:9px;letter-spacing:1px}
+@media(max-width:780px){.shell{margin:12px auto}.logo{width:100%;max-height:340px}.connection{font-size:8px}.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}#terminal{height:50vh;min-height:320px}.side-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+</style>
+</head>
+<body><main class="shell">
+<header class="top">
+ <div class="identity">
+  <svg class="logo" viewBox="0 0 360 470" role="img" aria-label="PARANORM logo">
+   <defs><clipPath id="orb"><circle cx="180" cy="158" r="151"/></clipPath></defs>
+   <g fill="#00e94f" clip-path="url(#orb)">
+    <circle cx="180" cy="158" r="151"/>
+    <path fill="#070910" d="M0 25h360v11H0zm0 28h360v11H0zm0 28h360v11H0zm0 28h360v11H0zm0 28h360v11H0zm0 28h360v11H0zm0 28h360v11H0zm0 28h360v11H0zm0 28h360v11H0zm0 28h360v11H0z"/>
+    <path fill="#070910" d="M172 82 C125 89 92 126 86 177 C129 174 165 147 172 82Z M188 82 C235 89 268 126 274 177 C231 174 195 147 188 82Z M86 198 C92 249 125 286 172 293 C165 228 129 201 86 198Z M274 198 C268 249 235 286 188 293 C195 228 231 201 274 198Z"/>
+   </g>
+   <text x="180" y="385" text-anchor="middle" fill="#00e94f" font-family="Georgia,serif" font-size="48" letter-spacing="3">PARANORM</text>
+   </svg>
+  
+ </div>
+</header>
+<div class="layout">
+ <section class="panel">
+  <div class="panel-head"><strong>MAINFRAME // SYSTEM STREAM</strong><span class="live"><i class="pulse"></i>LIVE FEED</span></div>
+  <div id="terminal" aria-live="polite"></div>
+  <form class="prompt" id="commandForm"><span>operator@paranorm:~$</span><input id="command" autocomplete="off" spellcheck="false" aria-label="Command" placeholder="type help to access command list"><button>EXECUTE</button></form>
+  <div class="actions"><button id="pause">PAUSE STREAM</button><button id="clear">CLEAR CONSOLE</button><button id="glitch">RUN DIAGNOSTICS</button></div>
+ </section>
+ 
+</div>
+<footer><span>PARANORM // SITE-37</span><span>AUTHORIZED PERSONNEL ONLY · SESSION MONITORED</span></footer>
+</main>
+<script>
+(()=>{
+const terminal=document.getElementById('terminal'),form=document.getElementById('commandForm'),input=document.getElementById('command'),pause=document.getElementById('pause');
+let running=true,timer=null,count=0;
+const events=[
+()=>['muted','[INTEL] Incoming document fragment received from an external source'],
+()=>['','[RELAY] Encrypted transfer complete // source identity withheld'],
+()=>['warn','[ACCESS] Protected archive rejected the initial request'],
+()=>['','[FIELD] Retrieval report uploaded // operation file PN-'+(2100+Math.floor(Math.random()*7800))],
+()=>['muted','[ARCHIVE] Cross-reference complete // 3 records require manual review'],
+()=>['danger','[ZONE-37] Search trace detected // origin cannot be confirmed'],
+()=>['warn','[ZONE-37] Coordinates returned as NULL // data integrity failure'],
+()=>['','[ANALYSIS] Recovered document contains references to an unlisted facility'],
+()=>['muted','[INTEL] Source material classified as THIRD-PARTY INTERNAL'],
+()=>['warn','[COUNTERMEASURE] External archive changed during retrieval'],
+()=>['','[RELAY] Secondary route established // packet sequence restored'],
+()=>['danger','[SITE-97] ACCESS ERROR 097-A // FACILITY RECORD SEALED'],
+()=>['muted','[DOSSIER] Personnel references extracted // names redacted'],
+()=>['','[ARCHIVE] Duplicate records consolidated // original copies preserved'],
+()=>['warn','[FIELD] Contact window closed before verification'],
+()=>['','[ANALYSIS] Comparing recovered floor plans with archived references'],
+()=>['danger','[ZONE-37] Signal lost during location correlation'],
+()=>['muted','[INTEL] New lead added to the unresolved locations register'],
+()=>['','[DOCUMENT] Metadata recovered // document body remains unreadable'],
+()=>['warn','[SECURITY] Request logged by the remote host // response withheld'],
+()=>['','[RETRIEVAL] Evidence package sealed and forwarded for review'],
+()=>['muted','[INDEX] External organization registry updated'],
+()=>['danger','[ZONE-37] Search returned conflicting location records'],
+()=>['','[SOURCE] Provenance check complete // origin remains unverified'],
+()=>['warn','[ARCHIVE] Restricted attachment requires senior authorization'],
+()=>['','[OPERATIONS] Collection summary added to the internal queue'],
+()=>['muted','[RESEARCH] Three unrelated references removed from the lead list'],
+()=>['danger','[SITE-97] CLASSIFIED // NO FURTHER DETAILS AVAILABLE'],
+()=>['','[RELAY] Delayed transmission received // timestamp integrity uncertain'],
+()=>['warn','[ZONE-37] Recovered coordinates do not resolve to a valid location']
+]
+function add(text,kind=''){const row=document.createElement('div');row.className='line '+kind;row.textContent=text;terminal.appendChild(row);while(terminal.children.length>180)terminal.removeChild(terminal.firstChild);terminal.scrollTop=terminal.scrollHeight}
+function tick(){if(!running)return;count++;const event=events[Math.floor(Math.random()*events.length)]();add('['+new Date().toLocaleTimeString('en-GB')+'] '+event[1],event[0]);if(count%9===0)add('> collection queue updated // pending review: '+(1+Math.floor(Math.random()*6)),'muted');timer=setTimeout(tick,600+Math.random()*1100)}
+function start(){if(timer)clearTimeout(timer);running=true;pause.textContent='PAUSE STREAM';tick()}
+function stop(){running=false;if(timer)clearTimeout(timer);pause.textContent='RESUME STREAM'}
+function response(cmd){const c=cmd.trim().toLowerCase();add('operator@paranorm:~$ '+cmd,'bright');if(!c)return;
+const replies={
+help:[['','AVAILABLE COMMANDS:'],['','help       — command reference'],['','status     — operation status'],['','whoami     — operator profile'],['','logs       — recent system events'],['','scan       — search for Zone-37'],['','archive    — retrieve archive fragment'],['','clear      — clear console']],
+status:[['','PARANORM: INDEPENDENT INTELLIGENCE COLLECTION'],['','PRIMARY TASK: ACQUIRE AND VERIFY THIRD-PARTY INFORMATION'],['warn','ZONE-37: LOCATION UNRESOLVED'],['danger','ZONE-37: LAST SIGNAL LOST'],['warn','SITE-97: SEPARATE CLASSIFIED FACILITY'],['','ARCHIVE: LIMITED ACCESS']],
+whoami:[['','OPERATOR: GUEST-37'],['','SESSION: LOCAL SIMULATION'],['warn','FULL CREDENTIAL PROFILE UNAVAILABLE']],
+logs:[['muted','08:41:12 — external document fragment received'],['muted','08:42:03 — archive references cross-checked'],['warn','08:42:19 — source identity could not be verified'],['danger','08:43:01 — Zone-37 trace interrupted'],['','08:43:17 — recovered material moved to review queue']],
+scan:[['','Initiating ZONE-37 search...'],['danger','ERROR Z37-04: LOCATION NOT FOUND'],['warn','Signal trace interrupted before identification'],['','Search attempt recorded in local system log']],
+archive:[['','ARCHIVE FRAGMENT // COLLECTION FILE'],['','Recovered material: partial internal correspondence'],['warn','Origin: unverified // source tag removed'],['muted','Document metadata preserved for analysis.'],['danger','Related Zone-37 reference remains unresolved']]
+};
+if(c==='clear'){terminal.textContent='';return}if(replies[c]){replies[c].forEach(x=>add(x[1],x[0]));return}if(c==='sudo'){add('Permission denied. Request logged.','danger');return}add('Unknown command. Type help.','warn')
+}
+form.addEventListener('submit',e=>{e.preventDefault();response(input.value);input.value=''});
+pause.addEventListener('click',()=>running?stop():start());
+document.getElementById('clear').addEventListener('click',()=>terminal.textContent='');
+document.getElementById('glitch').addEventListener('click',()=>{add('[DIAGNOSTIC] Running neural integrity scan...','bright');setTimeout(()=>add('[WARN] One response differs from archived checksum.','warn'),500);setTimeout(()=>add('[CORE] Secondary scan complete. Origin remains unresolved.','danger'),1100)});
+add('PARANORM // INTERNAL NETWORK','bright');add('INDEPENDENT INTELLIGENCE COLLECTION SYSTEM // SESSION OPEN','muted');add('PRIMARY OBJECTIVE: RETRIEVE AND VERIFY RESTRICTED INFORMATION.','');add('ZONE-37: ACTIVE SEARCH // LOCATION NOT CONFIRMED.','danger');add('SITE-97: SEPARATE CLASSIFIED FACILITY // RECORD SEALED.','warn');add('EXTERNAL SOURCE MATERIAL: REVIEW QUEUE ACTIVE.','muted');add('Type help to display available commands.','muted');start();
+})();
+</script>
+</body></html>
